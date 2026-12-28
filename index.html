@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados abertos do Brasil — servidores MCP</title>
+<meta name="description" content="Quatro servidores MCP de dados abertos brasileiros: gastos federais, preços de combustíveis, escolas e IDEB, e finanças municipais.">
+<style>
+:root{color-scheme:light dark;--bg:#0b1220;--card:#131c2e;--text:#e8edf5;--muted:#9fb0c3;--accent:#4da3ff;--border:#24334d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:1020px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-size:2rem;margin:.2rem 0 .5rem}h2{margin:0 0 .4rem;font-size:1.25rem}
+.lead{color:var(--muted);max-width:44rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.75rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
+.card p{color:var(--muted);margin:.4rem 0 .8rem}
+.badges img{height:20px;margin:0 .25rem .35rem 0;vertical-align:middle}
+.links a{color:var(--accent);text-decoration:none;margin-right:.9rem;white-space:nowrap}
+.links a:hover{text-decoration:underline}
+section{margin-top:2.25rem}.note{color:var(--muted);font-size:.92rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);padding-top:1rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Dados abertos do Brasil</h1>
+<p class="lead">Quatro servidores MCP, gratuitos e de código aberto, para consultar dados públicos brasileiros em português: gastos federais, preços de combustíveis, escolas e IDEB, e as finanças da sua cidade. Cada resposta traz a fonte, o recorte consultado e os limites do dado.</p>
+
+<div class="grid">
+<article class="card">
+<h2>Portal da Transparência</h2>
+<p>Gastos federais, emendas parlamentares, licitações, contratos e convênios — 133 consultas da API oficial da CGU, 37 ferramentas.</p>
+<p class="badges">
+<a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/mcp-portal-transparencia"></a>
+<a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/mcp-portal-transparencia"></a>
+<a href="https://github.com/gersonfreire/mcp-portal-transparencia"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/mcp-portal-transparencia"></a>
+</p>
+<p class="links"><a href="https://github.com/gersonfreire/mcp-portal-transparencia">GitHub</a><a href="https://pypi.org/project/mcp-portal-transparencia/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/mcp-portal-transparencia">Glama</a><a href="https://github.com/gersonfreire/mcp-portal-transparencia/issues">Suporte</a></p>
+</article>
+
+<article class="card">
+<h2>Preço na Bomba</h2>
+<p>Preços semanais de combustíveis e GLP da ANP por posto, cidade e estado — 21 ferramentas, histórico desde 2004.</p>
+<p class="badges">
+<a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/preco-na-bomba-mcp"></a>
+<a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/preco-na-bomba-mcp"></a>
+<a href="https://github.com/gersonfreire/preco-na-bomba-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/preco-na-bomba-mcp"></a>
+</p>
+<p class="links"><a href="https://github.com/gersonfreire/preco-na-bomba-mcp">GitHub</a><a href="https://pypi.org/project/preco-na-bomba-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/preco-na-bomba-mcp">Glama</a><a href="https://github.com/gersonfreire/preco-na-bomba-mcp/issues">Suporte</a></p>
+</article>
+
+<article class="card">
+<h2>Escola da Minha Cidade</h2>
+<p>Escolas, matrículas, infraestrutura e IDEB do INEP por cidade — 9 ferramentas, dado faltante nunca vira zero.</p>
+<p class="badges">
+<a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/escola-da-minha-cidade-mcp"></a>
+<a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/escola-da-minha-cidade-mcp"></a>
+<a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/escola-da-minha-cidade-mcp"></a>
+</p>
+<p class="links"><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp">GitHub</a><a href="https://pypi.org/project/escola-da-minha-cidade-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/escola-da-minha-cidade-mcp">Glama</a><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp/issues">Suporte</a></p>
+</article>
+
+<article class="card">
+<h2>SICONFI — minha cidade fiscal</h2>
+<p>Receitas, despesas, limites da LRF e entregas de estados e municípios (Tesouro Nacional) — 13 ferramentas, com per capita e cidades do mesmo porte.</p>
+<p class="badges">
+<a href="https://pypi.org/project/siconfi-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/siconfi-mcp"></a>
+<a href="https://pypi.org/project/siconfi-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/siconfi-mcp"></a>
+<a href="https://github.com/gersonfreire/siconfi-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/siconfi-mcp"></a>
+</p>
+<p class="links"><a href="https://github.com/gersonfreire/siconfi-mcp">GitHub</a><a href="https://pypi.org/project/siconfi-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/siconfi-mcp">Glama</a><a href="https://github.com/gersonfreire/siconfi-mcp/issues">Suporte</a></p>
+</article>
+</div>
+
+<section>
+<h2>Como usar</h2>
+<p>Cada projeto roda localmente com um comando via <code>uvx</code> e está publicado no PyPI e no registro oficial de servidores MCP (<code>io.github.gersonfreire/…</code>). As instruções de instalação para cada cliente estão no README de cada repositório. O modo local é gratuito e completo.</p>
+<p class="note">Downloads e clones incluem automação de diretórios e instaladores; não são contagem de usuários.</p>
+</section>
+
+<section>
+<h2>Suporte e apoio</h2>
+<p>Dúvidas, erros e sugestões: abra uma issue no repositório do projeto (link “Suporte” em cada cartão). Se um projeto for útil para você, uma estrela no GitHub ajuda outras pessoas a encontrá-lo. O apoio voluntário pelo <a href="https://www.patreon.com/gersonamorim">Patreon</a> ajuda a manter os quatro projetos; nenhuma funcionalidade depende dele.</p>
+</section>
+
+<footer>
+<p>Projetos de <a href="https://github.com/gersonfreire">gersonfreire</a>, licença MIT. Fontes oficiais: CGU, ANP, INEP e Tesouro Nacional.</p>
+</footer>
+</main>
+</body>
+</html>
