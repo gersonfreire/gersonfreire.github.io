@@ -86,7 +86,59 @@ footer a{color:var(--accent)}
 
 <footer>
 <p>Projetos de <a href="https://github.com/gersonfreire">gersonfreire</a>, licença MIT. Fontes oficiais: CGU, ANP, INEP e Tesouro Nacional.</p>
+<p id="nota-acessos" hidden>Contagem agregada de acessos pelo GoatCounter, sem cookies e sem identificar visitantes. Sinais de “não rastrear” do navegador são respeitados.</p>
 </footer>
 </main>
+<script>
+(function () {
+  // Preencher com o código escolhido ao criar a conta no GoatCounter.
+  // Enquanto estiver vazio, nenhum script externo é carregado e nada é contado.
+  var codigoGoatCounter = "";
+
+  var naoRastrear = navigator.doNotTrack === "1" ||
+    window.doNotTrack === "1" ||
+    navigator.globalPrivacyControl === true;
+
+  if (!/^[a-z0-9-]+$/i.test(codigoGoatCounter) ||
+      window.location.hostname !== "gersonfreire.github.io" ||
+      naoRastrear) {
+    return;
+  }
+
+  // A página não usa parâmetros de consulta; removê-los evita que sejam
+  // enviados junto com a contagem.
+  if (window.location.search && window.history.replaceState) {
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.hash
+    );
+  }
+
+  window.goatcounter = {
+    no_events: true,
+    path: function () { return "/"; },
+    title: "Dados abertos do Brasil — servidores MCP",
+    referrer: function (referencia) {
+      if (!referencia) return "";
+      try {
+        return new URL(referencia).origin;
+      } catch (erro) {
+        return "";
+      }
+    }
+  };
+
+  var nota = document.getElementById("nota-acessos");
+  if (nota) nota.hidden = false;
+
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.dataset.goatcounter =
+    "https://" + codigoGoatCounter.toLowerCase() + ".goatcounter.com/count";
+  document.body.appendChild(script);
+})();
+</script>
 </body>
 </html>
