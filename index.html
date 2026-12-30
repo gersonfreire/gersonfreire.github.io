@@ -20,6 +20,7 @@ h1{font-size:2rem;margin:.2rem 0 .5rem}h2{margin:0 0 .4rem;font-size:1.25rem}
 section{margin-top:2.25rem}.note{color:var(--muted);font-size:.92rem}
 footer{margin-top:2.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);padding-top:1rem}
 footer a{color:var(--accent)}
+code{background:#0e1626;padding:.1rem .35rem;border-radius:6px}pre{background:#0e1626;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow:auto}.q{font-style:italic;color:var(--text)}ul{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -30,7 +31,7 @@ footer a{color:var(--accent)}
 <div class="grid">
 <article class="card">
 <h2>Portal da Transparência</h2>
-<p>Gastos federais, emendas parlamentares, licitações, contratos e convênios — 133 consultas da API oficial da CGU, 37 ferramentas.</p>
+<p>Gastos federais, emendas parlamentares, licitações, contratos e convênios — 133 consultas da API oficial da CGU, 40 ferramentas — incluindo trilha do recurso, dispensas repetidas e guia para obter a chave em linguagem natural.</p>
 <p class="badges">
 <a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/mcp-portal-transparencia"></a>
 <a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/mcp-portal-transparencia"></a>
@@ -41,7 +42,7 @@ footer a{color:var(--accent)}
 
 <article class="card">
 <h2>Preço na Bomba</h2>
-<p>Preços semanais de combustíveis e GLP da ANP por posto, cidade e estado — 21 ferramentas, histórico desde 2004.</p>
+<p>Preços semanais de combustíveis e GLP da ANP por posto, cidade e estado — 24 ferramentas, histórico desde 2004 e cartão semanal compartilhável da cidade.</p>
 <p class="badges">
 <a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/preco-na-bomba-mcp"></a>
 <a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/preco-na-bomba-mcp"></a>
@@ -52,7 +53,7 @@ footer a{color:var(--accent)}
 
 <article class="card">
 <h2>Escola da Minha Cidade</h2>
-<p>Escolas, matrículas, infraestrutura e IDEB do INEP por cidade — 9 ferramentas, dado faltante nunca vira zero.</p>
+<p>Escolas, matrículas, infraestrutura e IDEB do INEP por cidade — 11 ferramentas, base leve para a primeira consulta sem baixar o INEP inteiro; dado faltante nunca vira zero.</p>
 <p class="badges">
 <a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/escola-da-minha-cidade-mcp"></a>
 <a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/escola-da-minha-cidade-mcp"></a>
@@ -63,7 +64,7 @@ footer a{color:var(--accent)}
 
 <article class="card">
 <h2>SICONFI — minha cidade fiscal</h2>
-<p>Receitas, despesas, limites da LRF e entregas de estados e municípios (Tesouro Nacional) — 13 ferramentas, com per capita e cidades do mesmo porte.</p>
+<p>Receitas, despesas, limites da LRF e entregas de estados e municípios (Tesouro Nacional) — 16 ferramentas, com per capita, cidades do mesmo porte e cartão do cidadão em linguagem simples.</p>
 <p class="badges">
 <a href="https://pypi.org/project/siconfi-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/siconfi-mcp"></a>
 <a href="https://pypi.org/project/siconfi-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/siconfi-mcp"></a>
@@ -74,8 +75,45 @@ footer a{color:var(--accent)}
 </div>
 
 <section>
+<h2>Pergunte em português</h2>
+<ul>
+<li class="q">“Panorama de Vitória: quanto a União transferiu e quanto foi de benefícios?”</li>
+<li class="q">“Gasolina em Vila Velha: mediana, posto mais barato e vale desviar?”</li>
+<li class="q">“Como estão as escolas e o IDEB da minha cidade?”</li>
+<li class="q">“Para onde foi o dinheiro da minha cidade — saúde e educação por habitante?”</li>
+</ul>
+</section>
+
+<section>
+<h2>Diferenciais</h2>
+<ul>
+<li><strong>Fonte e limites em toda resposta:</strong> recorte, amostra, parcialidade e o que a fonte não permite concluir.</li>
+<li><strong>Faltante nunca vira zero</strong> e ausência não é interpretada sem prova — honestidade antes do número bonito.</li>
+<li><strong>Sem ranking acusatório:</strong> comparações com denominador declarado e cidades do mesmo porte.</li>
+<li><strong>Projetos irmãos:</strong> cruzamento sugerido por código IBGE e CNPJ entre gastos, combustível, escolas e finanças.</li>
+<li><strong>Cartões compartilháveis</strong> com fonte e data, prontos para WhatsApp e redes, além de exportação Markdown/CSV.</li>
+<li><strong>Gratuito e completo no modo local</strong>, código aberto MIT, publicado no PyPI, Docker e registro oficial MCP.</li>
+</ul>
+</section>
+
+<section>
+<h2>Inovações recentes</h2>
+<ul>
+<li>Portal: <code>como_obter_chave</code> em linguagem natural, trilha do recurso e dispensas repetidas.</li>
+<li>Preço na Bomba: cartão semanal compartilhável, fronteira de preço entre estados e alinhamento de preços.</li>
+<li>Escola: base leve pré-agregada para a primeira consulta, pressão por vagas e caminho do aluno.</li>
+<li>SICONFI: cartão do cidadão, projeção de fechamento e credibilidade do orçamento.</li>
+</ul>
+</section>
+
+<section>
 <h2>Como usar</h2>
-<p>Cada projeto roda localmente com um comando via <code>uvx</code> e está publicado no PyPI e no registro oficial de servidores MCP (<code>io.github.gersonfreire/…</code>). As instruções de instalação para cada cliente estão no README de cada repositório. O modo local é gratuito e completo.</p>
+<p>Cada projeto roda localmente com um comando via <code>uvx</code> e está publicado no PyPI e no registro oficial de servidores MCP (<code>io.github.gersonfreire/…</code>). O modo local é gratuito e completo.</p>
+<pre>uvx mcp-portal-transparencia
+uvx preco-na-bomba-mcp
+uvx escola-da-minha-cidade-mcp
+uvx siconfi-mcp</pre>
+<p>Preço na Bomba, Escola e SICONFI usam fontes abertas, sem chave. O Portal pede uma chave gratuita da API da CGU (gov.br prata ou ouro): <a href="https://portaldatransparencia.gov.br/api-de-dados/cadastrar-email">obter a chave</a> — e a ferramenta <code>como_obter_chave</code> explica o passo a passo em português. Configuração detalhada para cada cliente está no README de cada repositório.</p>
 <p class="note">Downloads e clones incluem automação de diretórios e instaladores; não são contagem de usuários.</p>
 </section>
 
