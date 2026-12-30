@@ -3,130 +3,389 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dados abertos do Brasil — servidores MCP</title>
-<meta name="description" content="Quatro servidores MCP de dados abertos brasileiros: gastos federais, preços de combustíveis, escolas e IDEB, e finanças municipais.">
+<title>Dados abertos do Brasil — servidores MCP para a cidadania</title>
+<meta name="description" content="Quatro servidores MCP gratuitos e de código aberto para consultar dados públicos brasileiros em português: gastos federais, preços de combustíveis, escolas e IDEB, e finanças municipais. Feitos para cidadãos, auditores independentes e sociedade civil organizada.">
+<meta property="og:title" content="Dados abertos do Brasil — servidores MCP para a cidadania">
+<meta property="og:description" content="Pergunte em português aos dados oficiais: CGU, ANP, INEP e Tesouro Nacional. Fonte, recorte e limites em toda resposta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gersonfreire.github.io/">
 <style>
-:root{color-scheme:light dark;--bg:#0b1220;--card:#131c2e;--text:#e8edf5;--muted:#9fb0c3;--accent:#4da3ff;--border:#24334d}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-main{max-width:1020px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
-h1{font-size:2rem;margin:.2rem 0 .5rem}h2{margin:0 0 .4rem;font-size:1.25rem}
-.lead{color:var(--muted);max-width:44rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.75rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem}
+:root{
+  color-scheme:light;
+  --bg:#f6f8f5;--surface:#ffffff;--surface-2:#eef4ef;--text:#14231c;--muted:#43564c;
+  --accent:#0b6e4f;--accent-strong:#084c37;--amber:#b45309;--blue:#1d4ed8;
+  --border:#cfddd3;--hero-bg:#0a2e25;--hero-bg-2:#0d4a3a;--hero-text:#f2f8f4;--hero-muted:#c4ddd0;
+  --code-bg:#0c1f19;--code-text:#d9f2e4;--focus:#b45309;--radius:16px;
+  --shadow:0 10px 30px rgba(10,46,37,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0b1512;--surface:#12211b;--surface-2:#16281f;--text:#e9f3ec;--muted:#aec4b6;
+    --accent:#4cc38a;--accent-strong:#7dd3a8;--amber:#f0b429;--blue:#7aa7ff;
+    --border:#274236;--hero-bg:#071d17;--hero-bg-2:#0a382b;--hero-text:#f2f8f4;--hero-muted:#bcd8c8;
+    --code-bg:#07140f;--code-text:#d9f2e4;--focus:#f0b429;--shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent-strong)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+header.site{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:5}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;padding-top:.65rem;padding-bottom:.65rem}
+.brand{font-weight:800;text-decoration:none;color:var(--text);margin-right:auto}
+.brand span{color:var(--accent)}
+nav.main{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.95rem}
+nav.main a{color:var(--muted);text-decoration:none;padding:.25rem 0}
+nav.main a:hover{color:var(--text);text-decoration:underline}
+.hero{background:linear-gradient(150deg,var(--hero-bg) 0%,var(--hero-bg-2) 100%);color:var(--hero-text)}
+.hero .wrap{padding-top:3.5rem;padding-bottom:3rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;color:var(--amber);margin:0 0 .75rem}
+@media (prefers-color-scheme:dark){.eyebrow{color:#f0b429}}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;margin:0 0 1rem;max-width:20ch}
+.hero .lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--hero-muted);max-width:62ch;margin:0 0 1.75rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.25rem}
+.btn{display:inline-block;padding:.75rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-primary{background:#f0b429;color:#241a02}
+.btn-primary:hover{background:#f7c65c}
+.btn-ghost{background:transparent;color:var(--hero-text);border-color:var(--hero-muted)}
+.btn-ghost:hover{border-color:var(--hero-text)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;list-style:none;margin:0;padding:1.5rem 0 0;border-top:1px solid rgba(255,255,255,.22)}
+.stats strong{display:block;font-size:1.9rem;line-height:1.1}
+.stats span{color:var(--hero-muted);font-size:.92rem}
+main section{padding:2.75rem 0 0}
+main section:last-of-type{padding-bottom:3rem}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 .6rem}
+.section-lead{color:var(--muted);max-width:68ch;margin:0 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.2rem}
 .card p{color:var(--muted);margin:.4rem 0 .8rem}
+.card .tag{display:inline-block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-strong);background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:.15rem .65rem}
+.tools{font-weight:700;color:var(--text)}
 .badges img{height:20px;margin:0 .25rem .35rem 0;vertical-align:middle}
-.links a{color:var(--accent);text-decoration:none;margin-right:.9rem;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:0}
+.links a{font-weight:600;text-decoration:none}
 .links a:hover{text-decoration:underline}
-section{margin-top:2.25rem}.note{color:var(--muted);font-size:.92rem}
-footer{margin-top:2.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--border);padding-top:1rem}
-footer a{color:var(--accent)}
-code{background:#0e1626;padding:.1rem .35rem;border-radius:6px}pre{background:#0e1626;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow:auto}.q{font-style:italic;color:var(--text)}ul{color:var(--muted)}
+.audience .card p{margin-bottom:0}
+.steps{counter-reset:step;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.steps li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.steps li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:.6rem}
+@media (prefers-color-scheme:dark){.steps li::before{color:#07140f}}
+.steps h3{margin:0 0 .4rem;font-size:1.1rem}
+.steps p{color:var(--muted);margin:0}
+.questions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.questions li{background:var(--surface-2);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;font-style:italic}
+.questions small{display:block;font-style:normal;color:var(--muted);margin-top:.35rem}
+.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.features li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.4rem;box-shadow:var(--shadow);color:var(--muted)}
+.features strong{color:var(--text);display:block;margin-bottom:.3rem}
+.install{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.6rem 0}
+.cmd code{flex:1 1 260px;background:var(--code-bg);color:var(--code-text);padding:.7rem 1rem;border-radius:10px;overflow-x:auto;white-space:nowrap;font-size:.95rem}
+.copy{padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:600;cursor:pointer;font-family:inherit}
+.copy:hover{border-color:var(--accent)}
+code.inline{background:var(--surface-2);border:1px solid var(--border);padding:.05rem .35rem;border-radius:6px}
+.note{color:var(--muted);font-size:.92rem}
+.community{background:linear-gradient(150deg,var(--hero-bg),var(--hero-bg-2));color:var(--hero-text);border-radius:calc(var(--radius) + 6px);padding:2rem}
+.community h2{color:var(--hero-text)}
+.community p{color:var(--hero-muted);max-width:68ch}
+.community a{color:#f7c65c}
+.community .grid{margin-top:1.25rem}
+.community .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);box-shadow:none}
+.community .card h3{color:var(--hero-text)}
+.community .card p{color:var(--hero-muted)}
+.share{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:.6rem 0 0}
+footer.site{border-top:1px solid var(--border);margin-top:1rem}
+footer.site .wrap{padding-top:1.75rem;padding-bottom:2.25rem;color:var(--muted);font-size:.94rem}
+footer.site a{color:var(--accent-strong)}
+.sources{display:flex;flex-wrap:wrap;gap:.4rem .6rem;list-style:none;margin:0 0 1rem;padding:0}
+.sources li{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.2rem .8rem;font-weight:600;color:var(--text)}
 </style>
 </head>
 <body>
-<main>
-<h1>Dados abertos do Brasil</h1>
-<p class="lead">Quatro servidores MCP, gratuitos e de código aberto, para consultar dados públicos brasileiros em português: gastos federais, preços de combustíveis, escolas e IDEB, e as finanças da sua cidade. Cada resposta traz a fonte, o recorte consultado e os limites do dado.</p>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="grid">
-<article class="card">
-<h2>Portal da Transparência</h2>
-<p>Gastos federais, emendas parlamentares, licitações, contratos e convênios — 133 consultas da API oficial da CGU, 40 ferramentas — incluindo trilha do recurso, dispensas repetidas, guia para obter a chave em linguagem natural e instalação em um clique por cliente.</p>
-<p class="badges">
-<a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/mcp-portal-transparencia"></a>
-<a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/mcp-portal-transparencia"></a>
-<a href="https://github.com/gersonfreire/mcp-portal-transparencia"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/mcp-portal-transparencia"></a>
-</p>
-<p class="links"><a href="https://github.com/gersonfreire/mcp-portal-transparencia">GitHub</a><a href="https://pypi.org/project/mcp-portal-transparencia/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/mcp-portal-transparencia">Glama</a><a href="https://github.com/gersonfreire/mcp-portal-transparencia/issues">Suporte</a></p>
-</article>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#topo">Dados abertos <span>do Brasil</span></a>
+    <nav class="main" aria-label="Seções da página">
+      <a href="#para-quem">Para quem</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#como-usar">Como usar</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#perguntas">Perguntas frequentes</a>
+    </nav>
+  </div>
+</header>
 
-<article class="card">
-<h2>Preço na Bomba</h2>
-<p>Preços semanais de combustíveis e GLP da ANP por posto, cidade e estado — 25 ferramentas, histórico desde 2004, cartão semanal compartilhável da cidade e onde o preço caiu esta semana.</p>
-<p class="badges">
-<a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/preco-na-bomba-mcp"></a>
-<a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/preco-na-bomba-mcp"></a>
-<a href="https://github.com/gersonfreire/preco-na-bomba-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/preco-na-bomba-mcp"></a>
-</p>
-<p class="links"><a href="https://github.com/gersonfreire/preco-na-bomba-mcp">GitHub</a><a href="https://pypi.org/project/preco-na-bomba-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/preco-na-bomba-mcp">Glama</a><a href="https://github.com/gersonfreire/preco-na-bomba-mcp/issues">Suporte</a></p>
-</article>
-
-<article class="card">
-<h2>Escola da Minha Cidade</h2>
-<p>Escolas, matrículas, infraestrutura e IDEB do INEP por cidade — 12 ferramentas, busca nacional por nome da escola e base leve para a primeira consulta sem baixar o INEP inteiro; dado faltante nunca vira zero.</p>
-<p class="badges">
-<a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/escola-da-minha-cidade-mcp"></a>
-<a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/escola-da-minha-cidade-mcp"></a>
-<a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/escola-da-minha-cidade-mcp"></a>
-</p>
-<p class="links"><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp">GitHub</a><a href="https://pypi.org/project/escola-da-minha-cidade-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/escola-da-minha-cidade-mcp">Glama</a><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp/issues">Suporte</a></p>
-</article>
-
-<article class="card">
-<h2>SICONFI — minha cidade fiscal</h2>
-<p>Receitas, despesas, limites da LRF e entregas de estados e municípios (Tesouro Nacional) — 17 ferramentas, com per capita, cidades do mesmo porte, cartão do cidadão em linguagem simples e “para onde foi o meu IPTU”.</p>
-<p class="badges">
-<a href="https://pypi.org/project/siconfi-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/siconfi-mcp"></a>
-<a href="https://pypi.org/project/siconfi-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/siconfi-mcp"></a>
-<a href="https://github.com/gersonfreire/siconfi-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/siconfi-mcp"></a>
-</p>
-<p class="links"><a href="https://github.com/gersonfreire/siconfi-mcp">GitHub</a><a href="https://pypi.org/project/siconfi-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/siconfi-mcp">Glama</a><a href="https://github.com/gersonfreire/siconfi-mcp/issues">Suporte</a></p>
-</article>
+<div class="hero" id="topo">
+  <div class="wrap">
+    <p class="eyebrow">Controle social com dados oficiais</p>
+    <h1>Pergunte em português. Os dados públicos respondem — com fonte e limites.</h1>
+    <p class="lead">Quatro servidores MCP, gratuitos e de código aberto, para consultar gastos federais, preços de combustíveis, escolas e IDEB, e as finanças da sua cidade. Um trabalho comunitário para o cidadão comum, para auditores independentes e para a sociedade civil organizada fiscalizarem o poder público sem precisar programar.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#como-usar">Começar a usar</a>
+      <a class="btn btn-ghost" href="#projetos">Conhecer os quatro projetos</a>
+    </div>
+    <ul class="stats">
+      <li><strong>94</strong><span>ferramentas de consulta (40 + 25 + 12 + 17)</span></li>
+      <li><strong>4</strong><span>fontes oficiais: CGU, ANP, INEP e Tesouro Nacional</span></li>
+      <li><strong>R$ 0</strong><span>modo local gratuito e completo, licença MIT</span></li>
+      <li><strong>100%</strong><span>das respostas com fonte, recorte e limites do dado</span></li>
+    </ul>
+  </div>
 </div>
 
-<section>
-<h2>Pergunte em português</h2>
-<ul>
-<li class="q">“Panorama de Vitória: quanto a União transferiu e quanto foi de benefícios?”</li>
-<li class="q">“Onde caiu o preço da gasolina esta semana?”</li>
-<li class="q">“Procure a escola pelo nome: rede, etapas e IDEB?”</li>
-<li class="q">“Para onde foi o meu IPTU?”</li>
-</ul>
-</section>
+<main id="conteudo">
+  <section id="para-quem" class="wrap" aria-labelledby="titulo-para-quem">
+    <h2 id="titulo-para-quem">Feito para quem fiscaliza</h2>
+    <p class="section-lead">Dado público só vira controle social quando qualquer pessoa consegue perguntar, entender a resposta e mostrar de onde ela veio. Estes projetos encurtam esse caminho.</p>
+    <div class="grid audience">
+      <article class="card">
+        <h3>Cidadão e cidadã</h3>
+        <p>Descubra para onde foi o seu IPTU, onde a gasolina caiu esta semana e como está a escola do seu bairro — em linguagem simples, com cartões compartilháveis para a família e o grupo do bairro.</p>
+      </article>
+      <article class="card">
+        <h3>Auditores independentes</h3>
+        <p>Siga a trilha do recurso, identifique dispensas de licitação repetidas e confronte orçamento e execução com denominador declarado, amostra explícita e o que a fonte não permite concluir.</p>
+      </article>
+      <article class="card">
+        <h3>Sociedade civil organizada</h3>
+        <p>Associações, observatórios, conselhos e coletivos ganham consultas repetíveis e exportáveis (Markdown/CSV) para relatórios, audiências públicas e pedidos de informação bem fundamentados.</p>
+      </article>
+      <article class="card">
+        <h3>Imprensa e pesquisa</h3>
+        <p>Compare cidades do mesmo porte, cruze gastos, combustível, escolas e finanças por código IBGE e CNPJ, e cite a fonte oficial com o recorte exato da consulta.</p>
+      </article>
+    </div>
+  </section>
 
-<section>
-<h2>Diferenciais</h2>
-<ul>
-<li><strong>Fonte e limites em toda resposta:</strong> recorte, amostra, parcialidade e o que a fonte não permite concluir.</li>
-<li><strong>Faltante nunca vira zero</strong> e ausência não é interpretada sem prova — honestidade antes do número bonito.</li>
-<li><strong>Sem ranking acusatório:</strong> comparações com denominador declarado e cidades do mesmo porte.</li>
-<li><strong>Projetos irmãos:</strong> cruzamento sugerido por código IBGE e CNPJ entre gastos, combustível, escolas e finanças.</li>
-<li><strong>Cartões compartilháveis</strong> com fonte e data, prontos para WhatsApp e redes, além de exportação Markdown/CSV.</li>
-<li><strong>Gratuito e completo no modo local</strong>, código aberto MIT, publicado no PyPI, Docker e registro oficial MCP.</li>
-</ul>
-</section>
+  <section class="wrap" aria-labelledby="titulo-como-funciona">
+    <h2 id="titulo-como-funciona">Como funciona</h2>
+    <ol class="steps">
+      <li>
+        <h3>Instale com um comando</h3>
+        <p>Cada servidor roda na sua máquina via <code class="inline">uvx</code>, publicado no PyPI e no registro oficial de servidores MCP. Sem cadastro nos projetos e sem custo no modo local.</p>
+      </li>
+      <li>
+        <h3>Pergunte em português</h3>
+        <p>Conecte ao seu cliente MCP compatível e pergunte como falaria com uma pessoa: “para onde foi o meu IPTU?”, “onde caiu o preço da gasolina esta semana?”.</p>
+      </li>
+      <li>
+        <h3>Confira e compartilhe</h3>
+        <p>Toda resposta traz fonte, recorte consultado e limites. Gere cartões com fonte e data, exporte em Markdown/CSV e leve a evidência para a conversa.</p>
+      </li>
+    </ol>
+    <ul class="questions" style="margin-top:1rem">
+      <li>“Panorama de Vitória: quanto a União transferiu e quanto foi de benefícios?”<small>Portal da Transparência</small></li>
+      <li>“Onde caiu o preço da gasolina esta semana?”<small>Preço na Bomba</small></li>
+      <li>“Procure a escola pelo nome: rede, etapas e IDEB?”<small>Escola da Minha Cidade</small></li>
+      <li>“Para onde foi o meu IPTU?”<small>SICONFI — minha cidade fiscal</small></li>
+    </ul>
+  </section>
 
-<section>
-<h2>Inovações recentes</h2>
-<ul>
-<li>Portal: instalação em um clique por cliente, <code>como_obter_chave</code> em linguagem natural, trilha do recurso e dispensas repetidas.</li>
-<li>Preço na Bomba: <code>onde_caiu_o_preco</code> com as maiores quedas e altas da semana, cartão semanal compartilhável e fronteira de preço entre estados.</li>
-<li>Escola: busca nacional por nome da escola, base leve pré-agregada para a primeira consulta, pressão por vagas e caminho do aluno.</li>
-<li>SICONFI: “para onde foi o meu IPTU”, cartão do cidadão, projeção de fechamento e credibilidade do orçamento.</li>
-</ul>
-</section>
+  <section id="projetos" class="wrap" aria-labelledby="titulo-projetos">
+    <h2 id="titulo-projetos">Os quatro projetos irmãos</h2>
+    <p class="section-lead">Cada um cuida de uma fonte oficial; juntos, eles se citam e sugerem cruzamentos entre gastos, combustível, escolas e finanças municipais.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">CGU · gastos federais</span>
+        <h3>Portal da Transparência</h3>
+        <p>Gastos federais, emendas parlamentares, licitações, contratos e convênios — 133 consultas da API oficial da CGU, <span class="tools">40 ferramentas</span>, incluindo trilha do recurso, dispensas repetidas, guia para obter a chave em linguagem natural e instalação em um clique por cliente.</p>
+        <p class="badges">
+          <a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/mcp-portal-transparencia" loading="lazy"></a>
+          <a href="https://pypi.org/project/mcp-portal-transparencia/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/mcp-portal-transparencia" loading="lazy"></a>
+          <a href="https://github.com/gersonfreire/mcp-portal-transparencia"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/mcp-portal-transparencia" loading="lazy"></a>
+        </p>
+        <p class="links"><a href="https://github.com/gersonfreire/mcp-portal-transparencia">GitHub</a><a href="https://pypi.org/project/mcp-portal-transparencia/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/mcp-portal-transparencia">Glama</a><a href="https://github.com/gersonfreire/mcp-portal-transparencia/issues">Suporte</a></p>
+      </article>
 
-<section>
-<h2>Como usar</h2>
-<p>Cada projeto roda localmente com um comando via <code>uvx</code> e está publicado no PyPI e no registro oficial de servidores MCP (<code>io.github.gersonfreire/…</code>). O modo local é gratuito e completo.</p>
-<pre>uvx mcp-portal-transparencia
-uvx preco-na-bomba-mcp
-uvx escola-da-minha-cidade-mcp
-uvx siconfi-mcp</pre>
-<p>Preço na Bomba, Escola e SICONFI usam fontes abertas, sem chave. O Portal pede uma chave gratuita da API da CGU (gov.br prata ou ouro): <a href="https://portaldatransparencia.gov.br/api-de-dados/cadastrar-email">obter a chave</a> — e a ferramenta <code>como_obter_chave</code> explica o passo a passo em português. Configuração detalhada para cada cliente está no README de cada repositório.</p>
-<p class="note">Downloads e clones incluem automação de diretórios e instaladores; não são contagem de usuários.</p>
-</section>
+      <article class="card">
+        <span class="tag">ANP · combustíveis e GLP</span>
+        <h3>Preço na Bomba</h3>
+        <p>Preços semanais de combustíveis e GLP da ANP por posto, cidade e estado — <span class="tools">25 ferramentas</span>, histórico desde 2004, cartão semanal compartilhável da cidade e onde o preço caiu esta semana.</p>
+        <p class="badges">
+          <a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/preco-na-bomba-mcp" loading="lazy"></a>
+          <a href="https://pypi.org/project/preco-na-bomba-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/preco-na-bomba-mcp" loading="lazy"></a>
+          <a href="https://github.com/gersonfreire/preco-na-bomba-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/preco-na-bomba-mcp" loading="lazy"></a>
+        </p>
+        <p class="links"><a href="https://github.com/gersonfreire/preco-na-bomba-mcp">GitHub</a><a href="https://pypi.org/project/preco-na-bomba-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/preco-na-bomba-mcp">Glama</a><a href="https://github.com/gersonfreire/preco-na-bomba-mcp/issues">Suporte</a></p>
+      </article>
 
-<section>
-<h2>Suporte e apoio</h2>
-<p>Dúvidas, erros e sugestões: abra uma issue no repositório do projeto (link “Suporte” em cada cartão). Se um projeto for útil para você, uma estrela no GitHub ajuda outras pessoas a encontrá-lo. O apoio voluntário pelo <a href="https://www.patreon.com/gersonamorim">Patreon</a> ajuda a manter os quatro projetos; nenhuma funcionalidade depende dele.</p>
-</section>
+      <article class="card">
+        <span class="tag">INEP · escolas e IDEB</span>
+        <h3>Escola da Minha Cidade</h3>
+        <p>Escolas, matrículas, infraestrutura e IDEB do INEP por cidade — <span class="tools">12 ferramentas</span>, busca nacional por nome da escola e base leve para a primeira consulta sem baixar o INEP inteiro; dado faltante nunca vira zero.</p>
+        <p class="badges">
+          <a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/escola-da-minha-cidade-mcp" loading="lazy"></a>
+          <a href="https://pypi.org/project/escola-da-minha-cidade-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/escola-da-minha-cidade-mcp" loading="lazy"></a>
+          <a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/escola-da-minha-cidade-mcp" loading="lazy"></a>
+        </p>
+        <p class="links"><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp">GitHub</a><a href="https://pypi.org/project/escola-da-minha-cidade-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/escola-da-minha-cidade-mcp">Glama</a><a href="https://github.com/gersonfreire/escola-da-minha-cidade-mcp/issues">Suporte</a></p>
+      </article>
 
-<footer>
-<p>Projetos de <a href="https://github.com/gersonfreire">gersonfreire</a>, licença MIT. Fontes oficiais: CGU, ANP, INEP e Tesouro Nacional.</p>
-<p id="nota-acessos" hidden>Contagem agregada de acessos pelo GoatCounter, sem cookies e sem identificar visitantes. Sinais de “não rastrear” do navegador são respeitados.</p>
-</footer>
+      <article class="card">
+        <span class="tag">Tesouro · finanças municipais</span>
+        <h3>SICONFI — minha cidade fiscal</h3>
+        <p>Receitas, despesas, limites da LRF e entregas de estados e municípios (Tesouro Nacional) — <span class="tools">17 ferramentas</span>, com per capita, cidades do mesmo porte, cartão do cidadão em linguagem simples e “para onde foi o meu IPTU”.</p>
+        <p class="badges">
+          <a href="https://pypi.org/project/siconfi-mcp/"><img alt="Versão no PyPI" src="https://img.shields.io/pypi/v/siconfi-mcp" loading="lazy"></a>
+          <a href="https://pypi.org/project/siconfi-mcp/"><img alt="Downloads mensais" src="https://img.shields.io/pypi/dm/siconfi-mcp" loading="lazy"></a>
+          <a href="https://github.com/gersonfreire/siconfi-mcp"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/gersonfreire/siconfi-mcp" loading="lazy"></a>
+        </p>
+        <p class="links"><a href="https://github.com/gersonfreire/siconfi-mcp">GitHub</a><a href="https://pypi.org/project/siconfi-mcp/">PyPI</a><a href="https://glama.ai/mcp/servers/gersonfreire/siconfi-mcp">Glama</a><a href="https://github.com/gersonfreire/siconfi-mcp/issues">Suporte</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="diferenciais" class="wrap" aria-labelledby="titulo-diferenciais">
+    <h2 id="titulo-diferenciais">Diferenciais raros neste recorte</h2>
+    <p class="section-lead">Servidores MCP de dados brasileiros existem; a combinação abaixo — quatro fontes oficiais ligadas entre si, desenhadas para o controle social e com honestidade sobre os limites do dado — é pouco comum entre os projetos deste tipo. É esse o caráter pioneiro que reivindicamos: no recorte, não em absoluto.</p>
+    <ul class="features">
+      <li><strong>Fonte e limites em toda resposta</strong>Recorte, amostra, parcialidade e o que a fonte não permite concluir acompanham cada número — evidência pronta para citar.</li>
+      <li><strong>Faltante nunca vira zero</strong>Ausência de dado não é interpretada sem prova. Honestidade antes do número bonito, mesmo quando o resultado é “não dá para afirmar”.</li>
+      <li><strong>Sem ranking acusatório</strong>Comparações com denominador declarado e cidades do mesmo porte, para fiscalizar sem distorcer.</li>
+      <li><strong>Projetos irmãos que se cruzam</strong>Cruzamento sugerido por código IBGE e CNPJ entre gastos federais, combustível, escolas e finanças da mesma cidade.</li>
+      <li><strong>Feito para compartilhar</strong>Cartões com fonte e data, prontos para WhatsApp e redes, além de exportação Markdown/CSV para relatórios e audiências.</li>
+      <li><strong>Gratuito, aberto e local</strong>Código aberto MIT, modo local gratuito e completo, publicado no PyPI, em imagem Docker e no registro oficial MCP.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="titulo-inovacoes">
+    <h2 id="titulo-inovacoes">Inovações recentes</h2>
+    <ul class="features">
+      <li><strong>Portal da Transparência</strong>Instalação em um clique por cliente, <code class="inline">como_obter_chave</code> em linguagem natural, trilha do recurso e dispensas repetidas.</li>
+      <li><strong>Preço na Bomba</strong><code class="inline">onde_caiu_o_preco</code> com as maiores quedas e altas da semana, cartão semanal compartilhável e fronteira de preço entre estados.</li>
+      <li><strong>Escola da Minha Cidade</strong>Busca nacional por nome da escola, base leve pré-agregada para a primeira consulta, pressão por vagas e caminho do aluno.</li>
+      <li><strong>SICONFI</strong>“Para onde foi o meu IPTU”, cartão do cidadão, projeção de fechamento do exercício e credibilidade do orçamento.</li>
+    </ul>
+  </section>
+
+  <section id="como-usar" class="wrap" aria-labelledby="titulo-como-usar">
+    <h2 id="titulo-como-usar">Como usar</h2>
+    <p class="section-lead">Cada projeto roda localmente com um comando via <code class="inline">uvx</code> e está publicado no PyPI e no registro oficial de servidores MCP (<code class="inline">io.github.gersonfreire/…</code>). O modo local é gratuito e completo.</p>
+    <div class="install">
+      <div class="cmd"><code>uvx mcp-portal-transparencia</code><button class="copy" type="button" data-copy="uvx mcp-portal-transparencia">Copiar</button></div>
+      <div class="cmd"><code>uvx preco-na-bomba-mcp</code><button class="copy" type="button" data-copy="uvx preco-na-bomba-mcp">Copiar</button></div>
+      <div class="cmd"><code>uvx escola-da-minha-cidade-mcp</code><button class="copy" type="button" data-copy="uvx escola-da-minha-cidade-mcp">Copiar</button></div>
+      <div class="cmd"><code>uvx siconfi-mcp</code><button class="copy" type="button" data-copy="uvx siconfi-mcp">Copiar</button></div>
+      <p>Preço na Bomba, Escola e SICONFI usam fontes abertas, sem chave. O Portal pede uma chave gratuita da API da CGU (gov.br prata ou ouro): <a href="https://portaldatransparencia.gov.br/api-de-dados/cadastrar-email">obter a chave</a> — e a ferramenta <code class="inline">como_obter_chave</code> explica o passo a passo em português. A configuração detalhada para cada cliente está no README de cada repositório.</p>
+      <p class="note">Downloads e clones incluem automação de diretórios e instaladores; não são contagem de usuários.</p>
+    </div>
+  </section>
+
+  <section id="comunidade" class="wrap" aria-labelledby="titulo-comunidade">
+    <div class="community">
+      <h2 id="titulo-comunidade">Um bem comum, mantido em comunidade</h2>
+      <p>Estes projetos nasceram para ajudar a cidadania a enxergar o dinheiro público — e crescem com quem usa, relata erro, sugere pergunta nova e compartilha. Não há paywall no modo local nem funcionalidade refém de apoio: o que é público, aqui, é para todo mundo.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Use e conte</h3>
+          <p>Faça uma consulta sobre a sua cidade e leve o cartão com fonte e data para a associação de moradores, o conselho municipal ou o grupo da família.</p>
+        </article>
+        <article class="card">
+          <h3>Relate e sugira</h3>
+          <p>Dúvidas, erros e ideias de novas perguntas: abra uma issue no repositório do projeto (link “Suporte” em cada cartão). Relato de cidadão vira melhoria para todos.</p>
+        </article>
+        <article class="card">
+          <h3>Contribua</h3>
+          <p>Código aberto MIT: corrija, documente, traduza exemplos ou proponha uma fonte nova. Uma estrela no GitHub também ajuda outras pessoas a encontrar os projetos.</p>
+        </article>
+        <article class="card">
+          <h3>Apoie, se puder</h3>
+          <p>O apoio voluntário pelo <a href="https://www.patreon.com/gersonamorim">Patreon</a> ajuda a manter os quatro projetos no ar e evoluindo. Nenhuma funcionalidade depende dele.</p>
+        </article>
+      </div>
+      <div class="share">
+        <a class="btn btn-primary" href="https://wa.me/?text=Dados%20abertos%20do%20Brasil%3A%20pergunte%20em%20portugu%C3%AAs%20aos%20dados%20oficiais%20(CGU%2C%20ANP%2C%20INEP%20e%20Tesouro)%20%E2%80%94%20gratuito%20e%20de%20c%C3%B3digo%20aberto%3A%20https%3A%2F%2Fgersonfreire.github.io%2F">Compartilhar no WhatsApp</a>
+        <button class="btn btn-ghost" type="button" id="copiar-link">Copiar link da página</button>
+      </div>
+      <p class="note" id="aviso-copia" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="perguntas" class="wrap" aria-labelledby="titulo-perguntas">
+    <h2 id="titulo-perguntas">Perguntas frequentes e confiança</h2>
+    <details>
+      <summary>É gratuito mesmo?</summary>
+      <p>Sim. O modo local é gratuito e completo, com código aberto sob licença MIT. O apoio pelo Patreon é voluntário e nenhuma funcionalidade depende dele.</p>
+    </details>
+    <details>
+      <summary>De onde vêm os dados?</summary>
+      <p>Das fontes oficiais: CGU (Portal da Transparência), ANP (preços de combustíveis e GLP), INEP (escolas e IDEB) e Tesouro Nacional (SICONFI). Cada resposta declara a fonte, o recorte consultado e os limites do dado.</p>
+    </details>
+    <details>
+      <summary>Preciso de chave ou cadastro?</summary>
+      <p>Preço na Bomba, Escola e SICONFI usam fontes abertas, sem chave. Só o Portal pede a chave gratuita da API da CGU (conta gov.br prata ou ouro), e a ferramenta <code class="inline">como_obter_chave</code> explica o passo a passo em português.</p>
+    </details>
+    <details>
+      <summary>Posso confiar nos números para fiscalizar?</summary>
+      <p>As respostas foram desenhadas para isso: fonte e recorte explícitos, dado faltante nunca convertido em zero, comparações com denominador declarado e cidades do mesmo porte, e aviso do que a fonte não permite concluir. Ainda assim, confira sempre a fonte oficial antes de uma denúncia formal — o link e o recorte vão junto para facilitar essa conferência.</p>
+    </details>
+    <details>
+      <summary>Meus dados pessoais são coletados?</summary>
+      <p>Os servidores rodam na sua máquina no modo local. Esta página faz apenas contagem agregada de acessos, sem cookies e sem identificar visitantes, respeitando os sinais de “não rastrear” do navegador.</p>
+    </details>
+    <details>
+      <summary>Como contribuo ou peço uma melhoria?</summary>
+      <p>Abra uma issue no repositório do projeto (link “Suporte” em cada cartão) relatando o erro ou a pergunta que você gostaria de fazer. Sugestões de cidadãos, auditores e organizações da sociedade civil orientam as próximas ferramentas.</p>
+    </details>
+  </section>
 </main>
+
+<footer class="site">
+  <div class="wrap">
+    <ul class="sources" aria-label="Fontes oficiais">
+      <li>CGU</li><li>ANP</li><li>INEP</li><li>Tesouro Nacional</li>
+    </ul>
+    <p>Projetos de <a href="https://github.com/gersonfreire">gersonfreire</a>, licença MIT, feitos para a cidadania, auditores independentes e a sociedade civil organizada. Fontes oficiais: CGU, ANP, INEP e Tesouro Nacional.</p>
+    <p id="nota-acessos" hidden>Contagem agregada de acessos pelo GoatCounter, sem cookies e sem identificar visitantes. Sinais de “não rastrear” do navegador são respeitados.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function copiar(texto, botao, aviso) {
+    function feito() {
+      if (botao) {
+        var rotulo = botao.textContent;
+        botao.textContent = "Copiado!";
+        setTimeout(function () { botao.textContent = rotulo; }, 2000);
+      }
+      if (aviso) aviso.textContent = "Link copiado. É só colar onde quiser compartilhar.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(feito, function () {
+        if (aviso) aviso.textContent = "Não foi possível copiar automaticamente: " + texto;
+      });
+    } else if (aviso) {
+      aviso.textContent = "Copie manualmente: " + texto;
+    }
+  }
+  var botoes = document.querySelectorAll("[data-copy]");
+  for (var i = 0; i < botoes.length; i++) {
+    botoes[i].addEventListener("click", function () {
+      copiar(this.getAttribute("data-copy"), this, null);
+    });
+  }
+  var botaoLink = document.getElementById("copiar-link");
+  if (botaoLink) {
+    botaoLink.addEventListener("click", function () {
+      copiar("https://gersonfreire.github.io/", this, document.getElementById("aviso-copia"));
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   var codigoGoatCounter = "gersonfreire";
